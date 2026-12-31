@@ -2275,6 +2275,12 @@ window.NOC_INTENCJE = true;
   function start() {
     var c = d.querySelector('.header__content--desktop .header__container'); if (!c) return;
     d.head.appendChild(st); H.classList.add('en-wm');
+    if (/^\/login/.test(s)) {
+      // „Musisz się zalogować…” na czerwono wyglądało jak błąd po zwykłym kliknięciu „Zaloguj się”; inne komunikaty (np. złe hasło) zostają
+      [].forEach.call(d.querySelectorAll('body *'), function (e) { if (!e.children.length && /^\s*(Musisz się zalogować|You need to sign in)/.test(e.textContent) && !/SCRIPT|STYLE/.test(e.tagName)) e.style.display = 'none'; });
+      var h = d.querySelector('main a[href*="password/new"],a[href*="password/new"]');
+      if (h) { var b = d.createElement('p'); b.style.cssText = 'margin:22px 0 0;text-align:center;font-size:16px;color:#3b2519'; b.innerHTML = 'Nie masz jeszcze konta? <a href="' + EN + 'dolacz/" style="color:#8b4899;font-weight:700;text-decoration:underline">Dołącz do Energii</a>'; h.parentNode.insertBefore(b, h.nextSibling); }
+    }
     var n = d.createElement('nav'); n.className = 'en-wn'; n.setAttribute('aria-label', 'Menu Energii');
     n.innerHTML = P.filter(function (p) { return / ?g$/.test(p[4]); }).map(function (p) { return '<a class="' + p[4] + '" href="' + p[2] + '">' + p[0] + '</a>'; }).join('') + '<button type="button" aria-label="Otwórz menu">' + ik('menu') + 'Menu</button>';
     n.lastChild.addEventListener('click', otworz); c.appendChild(n);
