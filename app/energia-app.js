@@ -1147,7 +1147,7 @@
       '.en-dodaj__x{flex:0 0 auto;border:0;background:none;color:#8b4899;font-size:20px;cursor:pointer;padding:0 6px}' +
       '.en-dodaj-tlo{position:fixed;inset:0;z-index:9995;background:rgba(59,37,25,.45);display:flex;align-items:flex-end;justify-content:center}' +
       '.en-dodaj-okno{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));color:#3b2519;font-family:inherit}' +
-      '.en-dodaj-okno h4{margin:0 0 12px;font-size:20px}.en-dodaj-okno ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.6}.en-dodaj-okno p{font-size:13px;color:#8a7468;margin:0 0 14px}';
+      ':is(html,#_#_) .en-dodaj-okno h4{color:#3b2519!important}.en-dodaj-okno h4{margin:0 0 12px;font-size:20px}.en-dodaj-okno ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.6}.en-dodaj-okno p{font-size:13px;color:#8a7468;margin:0 0 14px}';
     var tresc = ios ?
       '<h4>Energia na Twoim iPhonie ☀️</h4><ol><li>Kliknij <b>Udostępnij</b> ' + udostepnij + ' na dole ekranu Safari.</li><li>Przewiń i wybierz <b>„Do ekranu początkowego”</b> (czasem: „Dodaj do ekranu głównego”).</li><li>Kliknij <b>„Dodaj”</b>.</li></ol><p>Nie widzisz przycisku Udostępnij? Otwórz energia.energydaria.pl w Safari. Za pierwszym razem zaloguj się w ikonce.</p>' :
       (chrome ?
@@ -1173,6 +1173,7 @@
       instrukcja(); return Promise.resolve({ outcome: 'instrukcja' });
     }
     var stCss = document.createElement('style'); stCss.textContent = css; head.appendChild(stCss);
+    if (telefon) window.enNaTelefon = otworz;   // pozycja „Dodaj Energię na telefon” w wysuwanym Menu (31.12.2026)
 
     // Pozycja „📱 Aplikacja na telefon” w menu (link z ?aplikacja=1): otwiera instalację albo instrukcję.
     // Widoczna tylko na telefonie (na komputerze i w samej ikonce schowana).
@@ -1550,6 +1551,7 @@ window.NOC_INTENCJE = true;
     slonce: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     joga: '<circle cx="12" cy="4.3" r="2.3"/><path d="M12 7.2v6.3M12 9.2c-2.6.8-4.4 2.6-5.3 5.3M12 9.2c2.6.8 4.4 2.6 5.3 5.3M3 18.6c2.6-2.8 6.8-3.2 9-1.2 2.2-2 6.4-1.6 9 1.2M4.5 20.2c4.8 1.4 10.2 1.4 15 0"/>',
     ruch: '<circle cx="13" cy="4" r="2.2"/><path d="M4.5 5.5l6 4 5-.5 4-4M12.5 9.3L11.5 14.5M11.5 14.5L6 16.5l-1.5 4.5M11.5 14.5l5 2 .5 5"/>',
+    telefon: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7.5v6M9 10.5h6M10.8 18.6h2.4"/>',
     mikrofon: '<rect x="8.8" y="2.5" width="6.4" height="11.5" rx="3.2"/><path d="M5.3 11.2a6.7 6.7 0 0 0 13.4 0M12 17.9v3.6M8.5 21.5h7"/>',
     serce: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
     lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/>',
@@ -1681,6 +1683,7 @@ window.NOC_INTENCJE = true;
       (brak['energia-pelny-dostep'] ? '' : '<button type="button" class="en-poz" data-p="znajdz">' + ik('lupa') + '<span><b>Znajdź praktykę</b><small>wybierz temat i czas</small></span></button>') +
       poz('oferta', 'torba', 'Oferta', 'programy i kursy, które możesz dokupić', 'zl') +
       poz('napisz', 'napisz', 'Napisz do mnie', 'podpowiem Ci, od czego zacząć') +
+      (window.enNaTelefon ? poz('telefon', 'telefon', 'Dodaj Energię na telefon', 'ikonka na ekranie głównym, jak aplikacja') : '') +
       '<div class="en-kreska"></div><a class="en-poz maly" href="/settings/account">' + ik('konto') + '<span><b>Ustawienia konta</b></span></a>' +
       '<a class="en-poz maly" href="/logout">' + ik('wyjdz') + '<span><b>Wyloguj się</b></span></a>');
   }
@@ -1783,6 +1786,7 @@ window.NOC_INTENCJE = true;
     if (co === 'menu') return menu();
     if (co === 'oferta') return oferta();
     zamknij();
+    if (co === 'telefon' && window.enNaTelefon) window.enNaTelefon();
     if (co === 'ulubione') { var a = d.querySelector('a[href*="ulubione=1"]'); if (a) a.click(); else location.href = '/library?ulubione=1'; }
     if (co === 'napisz') { var k = d.querySelector('#en-dymek .end-kolko'); if (k) k.click(); else location.href = 'mailto:kontakt@energydaria.pl'; }
   });
@@ -2191,3 +2195,99 @@ window.NOC_INTENCJE = true;
   serwer();
 })();
 /* <<< PRAKTYKA */
+/* >>> MENU STRONY WEJŚCIOWEJ (31.12.2026) — to samo menu, co w środku Energii, na stronach poza biblioteką (energia.energydaria.pl, konto, logowanie).
+   Zalogowani: nazwy i kolejność jak na dolnym pasku. Goście: Zaloguj się, Dołącz, 8 dni, Oferta — jak na energydaria.pl. */
+(function () {
+  var d = document, H = d.documentElement, s = location.pathname.replace(/\/$/, '');
+  if (/^\/(library|products\/|offers\/|admin)/.test(s) || H.classList.contains('en-menu') || H.classList.contains('en-wm')) return;
+  var kto = (window.Kajabi || {}).currentSiteUser || {}, mam = !!(kto.type && kto.type !== 'Guest');
+  var IK = {
+    dom: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+    slonce: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    joga: '<circle cx="12" cy="4.3" r="2.3"/><path d="M12 7.2v6.3M12 9.2c-2.6.8-4.4 2.6-5.3 5.3M12 9.2c2.6.8 4.4 2.6 5.3 5.3M3 18.6c2.6-2.8 6.8-3.2 9-1.2 2.2-2 6.4-1.6 9 1.2M4.5 20.2c4.8 1.4 10.2 1.4 15 0"/>',
+    ruch: '<circle cx="13" cy="4" r="2.2"/><path d="M4.5 5.5l6 4 5-.5 4-4M12.5 9.3L11.5 14.5M11.5 14.5L6 16.5l-1.5 4.5M11.5 14.5l5 2 .5 5"/>',
+    telefon: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7.5v6M9 10.5h6M10.8 18.6h2.4"/>',
+    mikrofon: '<rect x="8.8" y="2.5" width="6.4" height="11.5" rx="3.2"/><path d="M5.3 11.2a6.7 6.7 0 0 0 13.4 0M12 17.9v3.6M8.5 21.5h7"/>',
+    serce: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    torba: '<path d="M5 8h14l1 12.5H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>',
+    prezent: '<path d="M4 9h16v4H4zM5.5 13v8h13v-8M12 9v12M12 9C9 9 7 7.500 7.500 5.500S11 4 12 9c1-5 4-5.500 4.500-3.500S15 9 12 9z"/>',
+    wejdz: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/>',
+    konto: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/>',
+    wyjdz: '<path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M10.500 12H20M16.500 8.500L20 12l-3.500 3.500"/>'
+  };
+  var EN = 'https://energydaria.pl/home/';
+  // [nazwa, opis, adres, ikonka, rodzaj]; rodzaj: zl = żółty, maly = pod kreską, g = widoczne też na górnym pasku komputera
+  var P = mam ? [
+    ['Moja Energia', 'Twoja strona startowa', '/library', 'dom', 'zl g'],
+    ['Rozruchy', 'poranki na żywo i nagrania', '/products/poranne-rozruchy', 'slonce', 'g'],
+    ['Ruch', 'cała biblioteka ćwiczeń', '/products/energia-pelny-dostep', 'ruch', 'g'],
+    ['Relaks', 'oddech, relaksacje i cisza', '/products/energia-pelny-dostep#en-gr-oddech', 'joga', 'g'],
+    ['Rozmowy', 'rozmowy o wzroście', '/products/spotkania', 'mikrofon', 'g'],
+    ['Moje ulubione', 'lekcje, do których lubisz wracać', '/library?ulubione=1', 'serce', ''],
+    ['Oferta', 'programy, kursy i ceny', EN + 'oferta/', 'torba', 'g'],
+    ['Dodaj Energię na telefon', 'ikonka na ekranie głównym, jak aplikacja', '#telefon', 'telefon', ''],
+    ['Ustawienia konta', '', '/settings/account', 'konto', 'maly'],
+    ['Wyloguj się', '', '/logout', 'wyjdz', 'maly']
+  ] : [
+    ['Zaloguj się', 'mam już konto w Energii', '/login', 'wejdz', 'g'],
+    ['Dołącz do Energii', 'wybierz wariant i kup dostęp', EN + 'dolacz/', 'slonce', 'zl g'],
+    ['8 dni za darmo', 'wypróbuj, bez podawania karty', EN + '8-dni/', 'prezent', 'g'],
+    ['Oferta', 'poczytaj o programach i kursach', EN + 'oferta/', 'torba', 'g'],
+    ['Strona Energy Daria', 'o mnie, wyjazdy, studio', 'https://energydaria.pl/', 'dom', 'maly']
+  ];
+  function ik(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IK[n] + '</svg>'; }
+  var W = ':is(html.en-wm,#_) ', F = 'font-family:"Nunito Sans",Nunito,system-ui,sans-serif!important;', st = d.createElement('style');
+  st.textContent = W + ':is(.header .hamburger,.header__block--menu,.header__block--user,.header__block--cta,.header__content--mobile){display:none!important}' +
+    W + '.header__container{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important}' +
+    W + ':is(.en-wn,.en-wo) svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
+    W + '.en-wn{display:flex;align-items:center;gap:2px;margin-left:auto}' +
+    W + '.en-wn a,' + W + '.en-wn button{' + F + 'display:inline-flex;align-items:center;gap:8px;margin:0!important;padding:10px 14px!important;border:0;border-radius:99px;background:none;color:#3b2519!important;font-size:16px!important;font-weight:700!important;line-height:1.2!important;white-space:nowrap;text-decoration:none!important;cursor:pointer}' +
+    W + '.en-wn :is(a,button):hover{background:#f4e8ff}' + W + ':is(.en-wn,#_) a.zl{background:#ffb81f;margin:0 6px!important}' +
+    W + '.en-wn button{border:1px solid #e5d9cc;background:#fff}' + W + '.en-wn svg{width:22px;height:22px}' +
+    '@media(max-width:1099px){' + W + '.en-wn a{display:none!important}}' +
+    'html.en-wm:has(.en-wo-tlo) #en-dymek{display:none!important}' +
+    '.en-wo-tlo{position:fixed;inset:0;z-index:2147483000;background:rgba(20,8,27,.66);display:flex;align-items:center;justify-content:center;padding:20px}' +
+    W + '.en-wo{' + F + 'position:relative;box-sizing:border-box;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;outline:none;background:#fdfaf5;border-radius:26px;padding:22px;color:#3b2519;text-align:left}' + W + '.en-wo *{box-sizing:border-box}' +
+    W + '.en-wo h3{margin:4px 48px 14px 0!important;font:600 27px/1.2 Lora,Georgia,serif!important;color:#3b2519!important}' +
+    W + '.en-wo__x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#f4e8ff;color:#5a2c69;font-size:26px;line-height:1;cursor:pointer}' +
+    W + '.en-wo a{' + F + 'display:flex;align-items:center;gap:16px;margin:8px 0 0!important;padding:11px 16px;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(59,37,25,.07);color:#3b2519!important;text-decoration:none!important}' +
+    W + '.en-wo svg{width:28px;height:28px;flex:0 0 28px;color:#8b4899}' + W + '.en-wo b{display:block;font-size:18px;font-weight:800;line-height:1.25}' + W + '.en-wo small{display:block;margin-top:1px;font-size:15px;line-height:1.3;color:#6b5548}' +
+    W + '.en-wo a.zl{background:#ffb81f}' + W + '.en-wo a.zl :is(svg,small){color:#3b2519}' +
+    W + '.en-wo a.maly{background:none;box-shadow:none;margin:0!important;padding:10px 16px}' + W + '.en-wo a.maly b{font-size:16px;font-weight:700}' + W + '.en-wo a.maly svg{width:24px;height:24px}' + W + '.en-wo i{display:block;height:1px;margin:14px 0 6px;background:#eadff0}' +
+    '@media(max-width:640px){.en-wo-tlo{align-items:flex-end;padding:0}' + W + '.en-wo{max-width:none;border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}}';
+  function zamknij() { var t = d.querySelector('.en-wo-tlo'); if (t) t.remove(); d.body.style.overflow = ''; }
+  function otworz() {
+    zamknij(); var kreska = 0, t = d.createElement('div'); t.className = 'en-wo-tlo';
+    t.innerHTML = '<div class="en-wo" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1"><button type="button" class="en-wo__x" aria-label="Zamknij">×</button><h3>Menu</h3>' + P.map(function (p) {
+      if (p[2] === '#telefon' && !window.enNaTelefon) return '';
+      return (/maly/.test(p[4]) && !kreska++ ? '<i></i>' : '') + '<a class="' + p[4] + '" href="' + p[2] + '">' + ik(p[3]) + '<span><b>' + p[0] + '</b>' + (p[1] ? '<small>' + p[1] + '</small>' : '') + '</span></a>';
+    }).join('') + '</div>';
+    t.addEventListener('click', function (e) {
+      if (e.target === t || e.target.className === 'en-wo__x') return zamknij();
+      var a = e.target.closest('a'); if (!a) return;
+      if (a.getAttribute('href') === '#telefon') { e.preventDefault(); zamknij(); window.enNaTelefon(); }
+    });
+    d.body.appendChild(t); d.body.style.overflow = 'hidden'; t.firstChild.focus({ preventScroll: true });
+  }
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') zamknij(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) zamknij(); });
+  function start() {
+    var c = d.querySelector('.header__content--desktop .header__container'); if (!c) return;
+    d.head.appendChild(st); H.classList.add('en-wm');
+    var n = d.createElement('nav'); n.className = 'en-wn'; n.setAttribute('aria-label', 'Menu Energii');
+    n.innerHTML = P.filter(function (p) { return / ?g$/.test(p[4]); }).map(function (p) { return '<a class="' + p[4] + '" href="' + p[2] + '">' + p[0] + '</a>'; }).join('') + '<button type="button" aria-label="Otwórz menu">' + ik('menu') + 'Menu</button>';
+    n.lastChild.addEventListener('click', otworz); c.appendChild(n);
+    if (mam) fetch('/library', { credentials: 'same-origin' }).then(function (r) { if (!r.ok || !/\/library/.test(r.url)) throw 0; return r.text(); }).then(function (h) {
+      // części Energii, do których ktoś nie ma dostępu: kłódka i zakup zamiast błędu Kajabi (gdy nie da się sprawdzić, nic nie zamykamy)
+      var x = new DOMParser().parseFromString(h, 'text/html'); if (!x.querySelector('#section-header') || !x.querySelector('main')) return;
+      var l = [].map.call(x.querySelectorAll('.products__list a[href]'), function (a) { return a.getAttribute('href'); }).join(' ') + ' ';
+      P.forEach(function (p) {
+        var m = p[2].match(/^\/products\/[^#]+/); if (!m || new RegExp(m[0] + '[/?# ]').test(l)) return;
+        [].forEach.call(n.querySelectorAll('a[href="' + p[2] + '"]'), function (a) { a.href = EN + 'dolacz/'; a.textContent = p[0] + ' 🔒'; });
+        p[2] = EN + 'dolacz/'; p[0] += ' 🔒'; p[1] = 'w ramach Energii, od 55 zł/mies.';
+      });
+    }).catch(function () {});
+  }
+  if (d.body) start(); else d.addEventListener('DOMContentLoaded', start);
+})();
