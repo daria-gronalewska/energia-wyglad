@@ -2297,14 +2297,24 @@ window.NOC_INTENCJE = true;
   }
   if (d.body) start(); else d.addEventListener('DOMContentLoaded', start);
 })();
-/* WYLOGUJ SIĘ (31.12.2026): Kajabi przyjmuje /logout tylko jako polecenie DELETE; zwykły link otwierał stronę 404. Dotyczy obu naszych menu. */
+/* WYLOGUJ SIĘ (31.12.2026): Kajabi przyjmuje /logout tylko jako polecenie DELETE; zwykły link otwierał stronę 404. Dotyczy obu naszych menu.
+   Wysyłamy polecenie w tle i sami przechodzimy na stronę wejściową, więc strona błędu nie ma kiedy się pokazać.
+   Gdy ktoś i tak trafi na /logout (stare, nieodświeżone menu), wylogowanie kończy się samo. */
 (function () {
+  var trwa = false;
+  function wyloguj() {
+    if (trwa) return; trwa = true;
+    var m = document.querySelector('meta[name="csrf-token"]'), b = new URLSearchParams();
+    b.append('_method', 'delete'); b.append('authenticity_token', m ? m.content : '');
+    var dalej = function () { location.replace('/'); };
+    setTimeout(dalej, 6000);
+    fetch('/logout', { method: 'POST', credentials: 'same-origin', redirect: 'manual', body: b }).then(dalej, dalej);
+  }
+  if (/^\/logout\/?$/.test(location.pathname)) { document.documentElement.style.visibility = 'hidden'; wyloguj(); return; }
   window.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.en-wo a[href="/logout"],.en-okno a[href="/logout"]'); if (!a) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    var m = document.querySelector('meta[name="csrf-token"]'), f = document.createElement('form');
-    f.method = 'post'; f.action = '/logout'; f.style.display = 'none'; f.className = 'en-wyloguj';
-    [['_method', 'delete'], ['authenticity_token', m ? m.content : '']].forEach(function (p) { var i = document.createElement('input'); i.type = 'hidden'; i.name = p[0]; i.value = p[1]; f.appendChild(i); });
-    document.body.appendChild(f); f.submit();
+    var n = a.querySelector('b'); if (n) n.textContent = 'Wylogowuję…';
+    wyloguj();
   }, true);
 })();
