@@ -2200,7 +2200,7 @@ window.NOC_INTENCJE = true;
 (function () {
   var d = document, H = d.documentElement, s = location.pathname.replace(/\/$/, '');
   if (/^\/(library|products\/|offers\/|admin)/.test(s) || H.classList.contains('en-menu') || H.classList.contains('en-wm')) return;
-  var kto = (window.Kajabi || {}).currentSiteUser || {}, mam = !!(kto.type && kto.type !== 'Guest');
+  var kto = (window.Kajabi || {}).currentSiteUser || {}, mam = !!(kto.type && kto.type !== 'Guest') && !/^\/(login|password)/.test(s);   // ekran logowania = menu dla gości
   var IK = {
     dom: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
     slonce: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
